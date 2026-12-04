@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joem Video Editing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction
+   Product    a freelance editor who cuts vertical ads, interviews and event reels for small businesses
+   Character  exact, unhurried, a little warm
+   World      an edit suite at night: monitor, timecode, timeline; red only for the playhead and the record light
+   Moments    the monitor playing the selected edit, and the timeline sized by real runtime
+   Signature  mono timecode as the only meta style */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf8,#121110);--panel:light-dark(#f3f1ed,#1b1a18);--ink:light-dark(#1b1a18,#eeebe6);
+  --mute:light-dark(#66625b,#a39e96);--line:light-dark(rgba(27,26,24,.1),rgba(238,235,230,.1));
+  --track:light-dark(#e8e5e0,#262422);--red:#ff3b30;--red-ink:#c9281d;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px);letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,80px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.tc{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:500;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+nav .links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;color:var(--mute);transition:color .15s var(--ease)}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+.btn.ghost:hover{background:var(--panel)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro{display:grid;gap:24px}
+.intro p.lede{font-size:17px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--bg);padding:16px}
+.facts b{display:block;font:500 24px/1.15 var(--mono);letter-spacing:-.01em}
+.facts span{font-size:13px;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.monitor{display:grid;justify-items:center;gap:12px}
+.screen{position:relative;width:min(100%,332px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 8px var(--panel),0 0 0 9px var(--line)}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .rec{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px}
+.screen .rec i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.now{text-align:center;font-size:14px}
+.now b{display:block;font-size:16px;font-weight:500}
+.sound{min-height:36px;padding:0 16px;font-size:14px;border-radius:8px}
+.timeline{margin-top:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px}
+.ruler{position:relative;height:24px;font-size:12px;color:var(--mute)}
+.ruler span{position:absolute;top:0;transform:translateX(-50%)}
+.ruler span:first-child{transform:none}
+.track{display:flex;gap:4px;position:relative}
+.clip{flex:var(--d) 1 0;height:72px;border:0;border-radius:8px;background:var(--track);color:var(--ink);cursor:pointer;display:flex;align-items:stretch;overflow:hidden;padding:0;text-align:left;font:inherit;position:relative;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.clip:hover{background:color-mix(in srgb,var(--track) 80%,var(--ink))}
+.clip img{width:40px;height:100%;object-fit:cover;flex:none}
+.clip span{padding:8px 12px;font-size:12px;line-height:1.4;overflow:hidden;display:grid;gap:4px;align-content:start}
+.clip span b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip span em{font-style:normal;color:var(--mute)}
+.clip.on{background:var(--ink);color:var(--bg)}
+.clip.on span em{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.clip .ph{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);display:none}
+.clip.on .ph{display:block}
+.trackname{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head p{max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px)}
+.card{display:grid;gap:12px;align-content:start}
+.card button{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#000;cursor:pointer}
+.card button img,.card button video{width:100%;height:100%;object-fit:cover}
+.card button video{position:absolute;inset:0}
+.card .len{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px}
+.card .play{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.card .play::after{content:"";border-left:12px solid #111;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.card.playing .play{display:none}
+.card .meta{display:grid;gap:4px}
+.client{font-size:14px;color:var(--mute)}
+.tags{font-size:12px;color:var(--mute);line-height:1.6}
+.alt{background:var(--panel)}
+.bts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px)}
+.bts figure{margin:0;display:grid;gap:12px}
+.bts img{border-radius:12px;border:1px solid var(--line)}
+.bts figcaption{font-size:14px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.list{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list li>b{font:400 13px/1.9 var(--mono);color:var(--mute)}
+.list h3{margin-bottom:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps li{position:relative;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);display:grid;gap:8px;align-content:start}
+.steps li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+.steps li:first-child::before{background:var(--red);border-color:var(--red)}
+.steps .tc{font-size:13px;color:var(--mute)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:color-mix(in srgb,var(--bg) 72%,var(--ink));margin-top:12px;max-width:34em}
+.reach{display:grid;gap:16px;justify-items:start}
+.contact .btn{background:var(--red-ink);border-color:var(--red-ink);color:#fff}
+.contact .btn:hover{background:#b0221a;border-color:#b0221a}
+.lines{display:grid;gap:4px;font-size:15px}
+.lines a{text-decoration:none;color:var(--bg)}
+.lines a:hover{text-decoration:underline;text-underline-offset:3px}
+.lines span{color:color-mix(in srgb,var(--bg) 60%,var(--ink));display:inline-block;width:56px;font-size:13px}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:720px){.clip img{display:none}.clip span{padding:8px}.clip span em{display:none}}
+@media(max-width:600px){.hero,.bts,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}.monitor{order:-1}.clip{height:56px}.clip span b{font-size:12px}nav .links{gap:12px;font-size:14px}}
+@media(max-width:420px){.grid,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Joem</a>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <h1>Joem, video editor for vertical ads, reels and interviews</h1>
+      <p class="lede mute">I cut short-form video that people watch to the end: animated type, word-by-word captions, brand motion graphics and clean sound, delivered ready for Reels, TikTok and Shorts.</p>
+      <div class="facts" id="facts"></div>
+      <div class="ctas"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#contact">Start a project</a></div>
+    </div>
+    <div class="monitor">
+      <div class="screen"><video id="mon" playsinline muted loop autoplay preload="metadata"></video><div class="rec"><i></i><span class="tc" id="montc">00:00</span></div></div>
+      <div class="now"><b id="nowt"></b><span class="mute" id="nowc"></span></div>
+      <button class="btn ghost sound" id="snd" type="button">Turn sound on</button>
+    </div>
+  </div>
+  <div class="timeline" aria-label="Timeline of featured edits">
+    <div class="ruler" id="ruler"></div>
+    <div class="track" id="track"></div>
+    <div class="trackname"><span>V1 · Featured edits, sized by runtime</span><span class="tc" id="total"></span></div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head">
+    <h2>Selected work</h2>
+    <p class="mute">Six recent edits for two clients, all 9:16. Tap a frame to play it here, or pick it on the timeline above to watch it in the monitor.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="head">
+    <h2>Behind the edit</h2>
+    <p class="mute">Every motion piece is built scene by scene on a keyframed timeline, so a client change to a line, a date or a colour is a quick revision rather than a rebuild.</p>
+  </div>
+  <div class="bts">
+    <figure><img src="media/bts-health.jpg" alt="Editing timeline for a health agency ad, with background, scene and badge layers" loading="lazy"><figcaption>Health agency ad, layered scenes with scale, position and visual keyframes across a 30-second timeline</figcaption></figure>
+    <figure><img src="media/bts-fragrance.jpg" alt="Editing timeline for the fragrance ad showing the New Stock scene" loading="lazy"><figcaption>Fragrance ad, the “New stock, just arrived” scene with a location card at <span class="tc">00:14</span> of <span class="tc">00:30</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap split">
+  <div>
+    <h2>What I can make for you</h2>
+    <p class="mute" style="margin-top:16px;max-width:30em">Built for small businesses and teams that post often and need each video to look like it came from one brand.</p>
+  </div>
+  <ul class="list" id="services-list"></ul>
+</div></section>
+
+<section class="band alt" id="process"><div class="wrap">
+  <div class="head">
+    <h2>How a project runs</h2>
+    <p class="mute">Four steps, so you always know what you'll see next and when.</p>
+  </div>
+  <ol class="steps" id="process-list"></ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Send your raw clips, get back a finished vertical edit</h2>
+    <p>Tell me what the video is for, where it will be posted, how long it should run, and share a link to your footage. I'll reply with a plan and a timeline.</p>
+  </div>
+  <div class="reach">
+    <a class="btn" href="mailto:joemeljoemel6@gmail.com?subject=Video%20editing%20brief">Email me your brief</a>
+    <div class="lines">
+      <div><span>Email</span><a href="mailto:joemeljoemel6@gmail.com">joemeljoemel6@gmail.com</a></div>
+      <div><span>Phone</span><a class="tc" href="tel:+639665090024">0966 509 0024</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Joem · Video editing</span><span>Client names and logos replaced with placeholders, footage belongs to the clients</span></div></footer>
+
+<script>
+{
+const W=[
+ {id:'health-gradient',t:'"How can you support?" ad, gradient edition',c:'Health insurance agency',d:30,k:['Kinetic type','Motion graphics','Chat UI mock-up','Voiceover']},
+ {id:'fragrance',t:'"Beyond scent" product ad',c:'Fragrance reseller',d:30,k:['Luxury look','Product reveals','Typography','Voiceover']},
+ {id:'health-interview',t:'Client interview',c:'Health insurance agency',d:57,k:['Interview cut','Word-by-word captions','Background blur']},
+ {id:'health-raffle',t:'Spin to Win raffle day',c:'Health insurance agency',d:50,k:['Event content','Meme captions','Speed ramps','Subtitles']},
+ {id:'health-clean',t:'"How can you support?" ad, clean edition',c:'Health insurance agency',d:30,k:['Kinetic type','Icon animation','Voiceover']},
+ {id:'health-team',t:'"Our guy Nick in action"',c:'Health insurance agency',d:30,k:['Team spotlight','Callouts','Calendar animation']}
+];
+const SV=[
+ ['Short-form ads','30-second Reels, TikTok and Shorts ads with kinetic type and a clear call to action.'],
+ ['Interview and testimonial edits','Tight cuts of real conversations, with readable animated captions.'],
+ ['Event and team content','Raffles, launches and behind-the-scenes days turned into reels people share.'],
+ ['Brand motion graphics','Logo animations, lower thirds, end cards and reusable templates in your colours.'],
+ ['Versions and deliverables','1080p exports, sound and no-sound cuts, and alternate styles to test.']
+];
+const PR=[
+ ['Brief','You share the goal, the platform, the length and your footage or assets.'],
+ ['First cut','I send a full draft with music, captions and graphics in place.'],
+ ['Revisions','You leave notes and I turn them around, usually as one round of changes.'],
+ ['Delivery','Final files in the sizes you need, named and ready to post.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+const two=n=>String(n).padStart(2,'0');
+const total=W.reduce((a,w)=>a+w.d,0);
+const clients=new Set(W.map(w=>w.c)).size;
+document.getElementById('facts').innerHTML=[[W.length,'featured edits'],[clients,'clients'],[mmss(total),'of finished video'],['1080p','9:16 vertical']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('total').textContent='Total '+mmss(total);
+const ruler=document.getElementById('ruler');
+const marks=[];for(let t=0;t<=total;t+=60)marks.push(t);
+ruler.innerHTML=marks.map(t=>`<span class="tc" style="left:${t/total*100}%">${mmss(t)}</span>`).join('');
+const track=document.getElementById('track');
+track.innerHTML=W.map((w,i)=>`<button class="clip" type="button" data-i="${i}" style="--d:${w.d}" aria-label="Play ${esc(w.t)} in the monitor"><img src="media/${w.id}.jpg" alt=""><span><b>${esc(w.t.replace(/"/g,''))}</b><em class="tc">${mmss(w.d)}</em></span><i class="ph"></i></button>`).join('');
+const mon=document.getElementById('mon'),tc=document.getElementById('montc'),snd=document.getElementById('snd');
+function load(i,play){
+  const w=W[i];
+  mon.poster='media/'+w.id+'.jpg';mon.src='media/'+w.id+'.mp4';
+  document.getElementById('nowt').textContent=w.t;
+  document.getElementById('nowc').textContent=w.c+' · '+mmss(w.d);
+  track.querySelectorAll('.clip').forEach((c,j)=>c.classList.toggle('on',j===i));
+  if(play){const p=mon.play();if(p)p.catch(()=>{});}
+}
+mon.addEventListener('timeupdate',()=>{
+  tc.textContent=mmss(mon.currentTime);
+  const ph=track.querySelector('.clip.on .ph');
+  if(ph&&mon.duration)ph.style.transform=`translateX(${ph.parentElement.clientWidth*mon.currentTime/mon.duration}px)`;
+});
+track.addEventListener('click',e=>{const b=e.target.closest('.clip');if(b)load(+b.dataset.i,true);});
+snd.addEventListener('click',()=>{
+  mon.muted=!mon.muted;snd.textContent=mon.muted?'Turn sound on':'Mute';
+  if(!mon.muted){const p=mon.play();if(p)p.catch(()=>{});}
+});
+load(0,true);
+const grid=document.getElementById('grid');
+grid.innerHTML=W.map((w,i)=>`<article class="card" data-i="${i}">
+  <button type="button" aria-label="Play ${esc(w.t)}"><img src="media/${w.id}.jpg" alt="Frame from ${esc(w.t)}" loading="lazy"><span class="play"></span><span class="len tc">${mmss(w.d)}</span></button>
+  <div class="meta"><h3>${esc(w.t)}</h3><div class="client">${esc(w.c)}</div></div>
+  <div class="tags tc">${w.k.map(esc).join(' · ')}</div>
+</article>`).join('');
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.card button');if(!b)return;
+  const card=b.parentElement,w=W[+card.dataset.i];
+  let v=b.querySelector('video');
+  if(!v){
+    grid.querySelectorAll('.card video').forEach(o=>{o.pause();o.closest('.card').classList.remove('playing');});
+    v=document.createElement('video');v.src='media/'+w.id+'.mp4';v.playsInline=true;v.controls=true;v.poster='media/'+w.id+'.jpg';
+    b.appendChild(v);
+  }
+  if(!mon.paused){mon.pause();}
+  card.classList.add('playing');
+  const p=v.play();if(p)p.catch(()=>{});
+});
+// only one video plays at a time, so two soundtracks never mix
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused){v.pause();const c=v.closest('.card');if(c)c.classList.remove('playing');}});},true);
+document.getElementById('services-list').innerHTML=SV.map((s,i)=>`<li><b>${two(i+1)}</b><div><h3>${esc(s[0])}</h3><p class="mute">${esc(s[1])}</p></div></li>`).join('');
+document.getElementById('process-list').innerHTML=PR.map((s,i)=>`<li><span class="tc">${two(i+1)}</span><h3>${esc(s[0])}</h3><p class="mute">${esc(s[1])}</p></li>`).join('');
+}
+</script>
+</body>
+</html>
